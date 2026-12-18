@@ -1,5 +1,5 @@
 package io.github.some_example_name;
 
-public class Item {
+public enum ItemTier {BRONZE,IRON,STEEL,GOLD
     
 }

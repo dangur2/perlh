@@ -12,6 +12,7 @@ public class Player extends Entity{
     private final Animation<TextureRegion> walkLeft;
     private final Animation<TextureRegion> walkRight;
     private float animationTime;
+    private Inventory inventory;
     
     public Player(){
         setDefaultValues();
@@ -37,6 +38,7 @@ public class Player extends Entity{
         positionY = 150;
         moveSpeed = 100;
         walkDir = Direction.RIGHT;
+        inventory = new Inventory(new ItemStack[36]);
     }
     public void update(float delta){
         animationTime += delta;
@@ -84,9 +86,9 @@ public class Player extends Entity{
         TextureRegion walk2 = walkRight.getKeyFrame(animationTime, true);
 
         switch(walkDir){
-            case LEFT : batch.draw(walk1, positionX, positionY,32,32); System.out.println("1");
+            case LEFT : batch.draw(walk1, positionX, positionY,32,32);
             break;
-            case RIGHT : batch.draw(walk2, positionX, positionY,32,32); System.out.println("2");
+            case RIGHT : batch.draw(walk2, positionX, positionY,32,32);
             break;
         }
     }
